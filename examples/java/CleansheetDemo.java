@@ -1,6 +1,6 @@
-public class CleanSheetDemo {
+public class VrelonSheetDemo {
     static {
-        System.loadLibrary("cleansheet_jni");
+        System.loadLibrary("vrelonsheet_jni");
     }
 
     public static native String engineVersion();

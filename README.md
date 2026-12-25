@@ -2,19 +2,19 @@
   <strong>🇺🇸 English</strong> · <a href="./README.de.md">🇩🇪 Deutsch</a>
 </p>
 
-# CleanSheet (`v1.0.0`) — Official Public Showcase
+# VrelonSheet (`v1.0.0`) — Official Public Showcase
 
 [![RenderLabels Suite](https://img.shields.io/badge/RenderLabels-SDK%20Suite-0f766e)](https://renderlabels.com/products/)
-[![Version](https://img.shields.io/badge/Version-v1.0.0-0f4c81)](https://renderlabels.com/cleansheet/)
-[![Rust](https://img.shields.io/badge/Core-Pure%20Rust-ea580c)](https://renderlabels.com/cleansheet/)
-[![SBOM](https://img.shields.io/badge/BSI%20TR--03183--2-CycloneDX%201.6-047857)](https://renderlabels.com/sbom/cleansheet-1.0.0.cdx.json)
+[![Version](https://img.shields.io/badge/Version-v1.0.0-0f4c81)](https://renderlabels.com/vrelonsheet/)
+[![Rust](https://img.shields.io/badge/Core-Pure%20Rust-ea580c)](https://renderlabels.com/vrelonsheet/)
+[![SBOM](https://img.shields.io/badge/BSI%20TR--03183--2-CycloneDX%201.6-047857)](https://renderlabels.com/sbom/vrelonsheet-1.0.0.cdx.json)
 [![License](https://img.shields.io/badge/Demo%20Code-MIT-64748b)](./LICENSE)
 
 > **Zero-Dependency Rust Spreadsheet & Formula Engine (XLSX, XLSB, XLS, ODS, CSV, 162 Functions, PDF 2.0)**
 >
-> 🌐 **Product Page:** https://renderlabels.com/cleansheet/ · 📖 **Manual:** https://renderlabels.com/cleansheet/manual.html · 🧪 **Live WASM Playground:** https://renderlabels.com/cleansheet/#playground
+> 🌐 **Product Page:** https://renderlabels.com/vrelonsheet/ · 📖 **Manual:** https://renderlabels.com/vrelonsheet/manual.html · 🧪 **Live WASM Playground:** https://renderlabels.com/vrelonsheet/#playground
 
-![CleanSheet Preview](./samples/previews/preview.svg)
+![VrelonSheet Preview](./samples/previews/preview.svg)
 
 ## Overview & Core Capabilities
 
@@ -25,7 +25,7 @@
 
 - **Supported Platforms:** `win-x64, linux-x64, linux-x86, linux-arm64, linux-armhf, wasm32`
 - **Language Bindings:** `C, C++, C#/.NET, Go, Python, Node.js/WASM, PHP, Java, Rust`
-- **Offline Licensing:** RFC 8032 Ed25519 (`CLEANSHEET1.0-1....`) — zero phone-home, zero telemetry, 100% air-gap ready.
+- **Offline Licensing:** RFC 8032 Ed25519 (`VRELONSHEET1.0-1....`) — zero phone-home, zero telemetry, 100% air-gap ready.
 
 ## Industry Use Cases & Enterprise Scenarios
 
@@ -40,11 +40,11 @@
 
 ```bash
 # 1. Clone this showcase repository
-git clone https://github.com/renderlabels/cleansheet-showcase.git
-cd cleansheet-showcase
+git clone https://github.com/renderlabels/vrelonsheet-showcase.git
+cd vrelonsheet-showcase
 
 # 2. Download the official multi-architecture SDK archive from renderlabels.com
-#    https://renderlabels.com/cleansheet/cleansheet-sdk-1.0.0.zip
+#    https://renderlabels.com/vrelonsheet/vrelonsheet-sdk-1.0.0.zip
 
 # 3. Run the Python quickstart
 python examples/python/quickstart.py
@@ -58,7 +58,7 @@ python examples/scenarios/enterprise_scenario.py
 ```mermaid
 flowchart LR
   In["Synthetic Input<br/>samples/inputs/kpi_sheet.csv"] --> App["Host Application<br/>Python / C# / Go / Rust / WASM"]
-  App --> ABI["Stable C-ABI / WASM-ABI<br/>CleanSheet v1.0.0"]
+  App --> ABI["Stable C-ABI / WASM-ABI<br/>VrelonSheet v1.0.0"]
   ABI --> Out["Deterministic Output<br/>SVG / PDF / JSON / Validation"]
 ```
 
@@ -68,10 +68,10 @@ See [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) for integration details.
 
 | Workload | Interface | p50 | p95 | Throughput |
 |---|---|---:|---:|---:|
-| 1,000,000 cells CSV -> XLSX | `cleansheet-cli.exe` | 1451.51 ms | — | **688,938 cells/s** |
-| 100,000 cells CSV -> XLSX | `cleansheet-cli.exe` | 146.43 ms | — | **682,920 cells/s** |
-| 5,001-formula FFI DAG Recalc | `Python ctypes -> cleansheet_ffi.dll` | 26.76 ms | — | **373,729 cells/s** |
-| 1,000 cells XLSX -> PDF 2.0 | `cleansheet-cli.exe` | 17.33 ms | — | **57,703 cells/s** |
+| 1,000,000 cells CSV -> XLSX | `vrelonsheet-cli.exe` | 1451.51 ms | — | **688,938 cells/s** |
+| 100,000 cells CSV -> XLSX | `vrelonsheet-cli.exe` | 146.43 ms | — | **682,920 cells/s** |
+| 5,001-formula FFI DAG Recalc | `Python ctypes -> vrelonsheet_ffi.dll` | 26.76 ms | — | **373,729 cells/s** |
+| 1,000 cells XLSX -> PDF 2.0 | `vrelonsheet-cli.exe` | 17.33 ms | — | **57,703 cells/s** |
 
 ## Standards, Conformance & Scope Boundaries
 
@@ -93,5 +93,5 @@ See [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) for integration details.
 
 - **Showcase Demo Code in this Repo:** MIT License ([LICENSE](./LICENSE))
 - **Commercial SDK Binaries & 14-Day Trial Key:** https://renderlabels.com/pricing.html
-- **CycloneDX 1.6 SBOM:** https://renderlabels.com/sbom/cleansheet-1.0.0.cdx.json
+- **CycloneDX 1.6 SBOM:** https://renderlabels.com/sbom/vrelonsheet-1.0.0.cdx.json
 - **Umbrella Suite Hub (All 12 SDKs):** https://github.com/renderlabels/renderlabels-suite-showcase

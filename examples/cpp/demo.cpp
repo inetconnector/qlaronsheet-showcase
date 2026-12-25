@@ -1,16 +1,16 @@
 #include <iostream>
-#include "cleansheet.h"
+#include "vrelonsheet.h"
 
 int main() {
-    uint64_t wb = cleansheet_wb_new();
-    cleansheet_wb_set_cell(wb, 0, "A1", "100");
-    cleansheet_wb_set_cell(wb, 0, "A2", "250");
-    cleansheet_wb_set_cell(wb, 0, "A3", "=AVERAGE(A1:A2)");
-    cleansheet_wb_recalc(wb);
-    if (char* v = cleansheet_wb_get_cell(wb, 0, "A3")) {
-        std::cout << "CleanSheet C++ =AVERAGE(A1:A2) => " << v << "\n";
-        cleansheet_free_str(v);
+    uint64_t wb = vrelonsheet_wb_new();
+    vrelonsheet_wb_set_cell(wb, 0, "A1", "100");
+    vrelonsheet_wb_set_cell(wb, 0, "A2", "250");
+    vrelonsheet_wb_set_cell(wb, 0, "A3", "=AVERAGE(A1:A2)");
+    vrelonsheet_wb_recalc(wb);
+    if (char* v = vrelonsheet_wb_get_cell(wb, 0, "A3")) {
+        std::cout << "VrelonSheet C++ =AVERAGE(A1:A2) => " << v << "\n";
+        vrelonsheet_free_str(v);
     }
-    cleansheet_wb_close(wb);
+    vrelonsheet_wb_close(wb);
     return 0;
 }

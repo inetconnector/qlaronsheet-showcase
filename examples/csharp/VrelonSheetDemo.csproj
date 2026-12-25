@@ -1,13 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
-    <AssemblyName>CleanSheet.Sdk</AssemblyName>
-    <RootNamespace>CleanSheet</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="CleanSheet.cs" />
+    <Compile Include="Program.cs" />
+    <ProjectReference Include="VrelonSheet.Sdk.csproj" />
   </ItemGroup>
 </Project>

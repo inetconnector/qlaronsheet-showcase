@@ -30,23 +30,23 @@ func goStr(p uintptr) string {
 }
 
 func main() {
-	libPath := filepath.Join("..", "..", "target", "release", "cleansheet_ffi.dll")
+	libPath := filepath.Join("..", "..", "target", "release", "vrelonsheet_ffi.dll")
 	if len(os.Args) > 1 {
 		libPath = os.Args[1]
 	}
 	dll := syscall.NewLazyDLL(libPath)
-	fnVer := dll.NewProc("cleansheet_version")
-	fnFreeStr := dll.NewProc("cleansheet_free_str")
-	fnNew := dll.NewProc("cleansheet_wb_new")
-	fnClose := dll.NewProc("cleansheet_wb_close")
-	fnSetCb := dll.NewProc("cleansheet_wb_set_event_callback")
-	fnClearCb := dll.NewProc("cleansheet_wb_clear_event_callback")
-	fnSetProp := dll.NewProc("cleansheet_wb_set_property")
-	fnGetProp := dll.NewProc("cleansheet_wb_get_property")
-	fnSet := dll.NewProc("cleansheet_wb_set_cell")
-	fnSetStyle := dll.NewProc("cleansheet_wb_set_cell_style_json")
-	fnRecalc := dll.NewProc("cleansheet_wb_recalc")
-	fnGet := dll.NewProc("cleansheet_wb_get_cell")
+	fnVer := dll.NewProc("vrelonsheet_version")
+	fnFreeStr := dll.NewProc("vrelonsheet_free_str")
+	fnNew := dll.NewProc("vrelonsheet_wb_new")
+	fnClose := dll.NewProc("vrelonsheet_wb_close")
+	fnSetCb := dll.NewProc("vrelonsheet_wb_set_event_callback")
+	fnClearCb := dll.NewProc("vrelonsheet_wb_clear_event_callback")
+	fnSetProp := dll.NewProc("vrelonsheet_wb_set_property")
+	fnGetProp := dll.NewProc("vrelonsheet_wb_get_property")
+	fnSet := dll.NewProc("vrelonsheet_wb_set_cell")
+	fnSetStyle := dll.NewProc("vrelonsheet_wb_set_cell_style_json")
+	fnRecalc := dll.NewProc("vrelonsheet_wb_recalc")
+	fnGet := dll.NewProc("vrelonsheet_wb_get_cell")
 
 	vp, _, _ := fnVer.Call()
 	ver := goStr(vp)

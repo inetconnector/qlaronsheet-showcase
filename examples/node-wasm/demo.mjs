@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
 
-export class CleanSheetWasmWorkbook {
+export class VrelonSheetWasmWorkbook {
   constructor(ex) {
     this._ex = ex;
     this._listeners = new Map();
@@ -12,7 +12,7 @@ export class CleanSheetWasmWorkbook {
   static async load(wasmPath) {
     const wasmBytes = fs.readFileSync(wasmPath);
     const { instance } = await WebAssembly.instantiate(wasmBytes, {});
-    return new CleanSheetWasmWorkbook(instance.exports);
+    return new VrelonSheetWasmWorkbook(instance.exports);
   }
 
   _readOut(len) {
@@ -81,8 +81,8 @@ export class CleanSheetWasmWorkbook {
   }
 }
 
-const wasmPath = process.argv[2] || path.resolve(import.meta.dirname, "../../target/wasm32-unknown-unknown/release/cleansheet_wasm.wasm");
-const wb = await CleanSheetWasmWorkbook.load(wasmPath);
+const wasmPath = process.argv[2] || path.resolve(import.meta.dirname, "../../target/wasm32-unknown-unknown/release/vrelonsheet_wasm.wasm");
+const wb = await VrelonSheetWasmWorkbook.load(wasmPath);
 assert.equal(wb.version, "1.0.0");
 
 const seen = [];

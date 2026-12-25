@@ -1,13 +1,13 @@
 Imports System
-Imports CleanSheet
+Imports VrelonSheet
 
 Module Program
     Function Main() As Integer
-        Dim ver As String = CleanSheetWorkbook.EngineVersion
+        Dim ver As String = VrelonSheetWorkbook.EngineVersion
         If ver <> "1.0.0" Then Return 1
 
         Dim eventCount As Integer = 0
-        Using wb As New CleanSheetWorkbook()
+        Using wb As New VrelonSheetWorkbook()
             AddHandler wb.CellChanging, Sub(sender, e)
                                             eventCount += 1
                                             If e.Address = "Z99" Then e.Cancel = True

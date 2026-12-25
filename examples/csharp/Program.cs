@@ -1,16 +1,16 @@
 using System;
 using System.Collections.Generic;
-using CleanSheet;
+using VrelonSheet;
 
 class Program
 {
     static int Main()
     {
-        string ver = CleanSheetWorkbook.EngineVersion;
+        string ver = VrelonSheetWorkbook.EngineVersion;
         if (ver != "1.0.0") return 1;
 
         var events = new List<string>();
-        using var wb = new CleanSheetWorkbook();
+        using var wb = new VrelonSheetWorkbook();
 
         // 1. Subscribe to native-backed C# events (including cancelable veto & validation!)
         wb.WorkbookPropertyChanged += (_, e) => events.Add($"prop:{e.Scope}.{e.PropertyName}={e.NewValue}");
@@ -33,7 +33,7 @@ class Program
         // Reentrant CellChanged handler (reads workbook property from inside native callback -> zero deadlock!)
         wb.CellChanged += (sender, e) =>
         {
-            var title = ((CleanSheetWorkbook)sender!).Title;
+            var title = ((VrelonSheetWorkbook)sender!).Title;
             events.Add($"cell:{e.Address}={e.NewValue}@{title}");
         };
 
@@ -122,7 +122,7 @@ class Program
         // Save XLSX + validate roundtrip + live PDF & SVG
         byte[] xlsx = wb.Save("xlsx");
         if (xlsx.Length < 500) return 12;
-        using var reopened = CleanSheetWorkbook.Open(xlsx);
+        using var reopened = VrelonSheetWorkbook.Open(xlsx);
         if (reopened.Title != "Q4 Revenue Report") return 13;
         if (reopened.Company != "RenderLabels") return 14;
         if (reopened.CustomProperties["Department"] != "Finance") return 15;

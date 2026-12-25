@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "../../include/cleansheet.h"
+#include "../../include/vrelonsheet.h"
 
 static int g_event_count = 0;
 
@@ -16,48 +16,48 @@ static int on_event(uint64_t handle, uint32_t event_type, const char* payload_js
 }
 
 int main(void) {
-    char* ver = cleansheet_version();
-    printf("CleanSheet C version: %s\n", ver ? ver : "null");
+    char* ver = vrelonsheet_version();
+    printf("VrelonSheet C version: %s\n", ver ? ver : "null");
     if (!ver || strcmp(ver, "1.0.0") != 0) return 1;
-    cleansheet_free_str(ver);
+    vrelonsheet_free_str(ver);
 
-    uint64_t h = cleansheet_wb_new();
+    uint64_t h = vrelonsheet_wb_new();
     if (!h) return 2;
-    cleansheet_wb_set_event_callback(h, on_event, NULL);
+    vrelonsheet_wb_set_event_callback(h, on_event, NULL);
 
-    cleansheet_wb_set_property(h, "title", "C SDK Report");
-    cleansheet_wb_set_property(h, "custom:Owner", "C99");
-    char* title = cleansheet_wb_get_property(h, "title");
+    vrelonsheet_wb_set_property(h, "title", "C SDK Report");
+    vrelonsheet_wb_set_property(h, "custom:Owner", "C99");
+    char* title = vrelonsheet_wb_get_property(h, "title");
     if (!title || strcmp(title, "C SDK Report") != 0) return 10;
-    cleansheet_free_str(title);
+    vrelonsheet_free_str(title);
 
-    cleansheet_wb_set_cell(h, 0, "A1", "10");
-    cleansheet_wb_set_cell(h, 0, "A2", "32");
-    cleansheet_wb_set_cell(h, 0, "A3", "=SUM(A1:A2)");
-    cleansheet_wb_set_cell_style_json(h, 0, "A3", "{\"bold\":true,\"number_format\":\"#,##0.00\"}");
+    vrelonsheet_wb_set_cell(h, 0, "A1", "10");
+    vrelonsheet_wb_set_cell(h, 0, "A2", "32");
+    vrelonsheet_wb_set_cell(h, 0, "A3", "=SUM(A1:A2)");
+    vrelonsheet_wb_set_cell_style_json(h, 0, "A3", "{\"bold\":true,\"number_format\":\"#,##0.00\"}");
 
     /* Vetoed cell write */
-    if (cleansheet_wb_set_cell(h, 0, "Z99", "NOPE") != CLEANSHEET_ERR_CANCELLED) return 11;
+    if (vrelonsheet_wb_set_cell(h, 0, "Z99", "NOPE") != VRELONSHEET_ERR_CANCELLED) return 11;
 
-    if (cleansheet_wb_recalc(h) != CLEANSHEET_OK) return 3;
+    if (vrelonsheet_wb_recalc(h) != VRELONSHEET_OK) return 3;
 
-    char* val = cleansheet_wb_get_cell(h, 0, "A3");
+    char* val = vrelonsheet_wb_get_cell(h, 0, "A3");
     printf("C A3 = %s (events=%d)\n", val ? val : "null", g_event_count);
     if (!val || strcmp(val, "42") != 0) return 4;
-    cleansheet_free_str(val);
+    vrelonsheet_free_str(val);
 
     CsBytes xlsx = {0};
-    if (cleansheet_wb_save(h, "xlsx", &xlsx) != CLEANSHEET_OK || xlsx.len < 100) return 5;
-    char* rep = cleansheet_validate_json(xlsx.ptr, xlsx.len);
+    if (vrelonsheet_wb_save(h, "xlsx", &xlsx) != VRELONSHEET_OK || xlsx.len < 100) return 5;
+    char* rep = vrelonsheet_validate_json(xlsx.ptr, xlsx.len);
     if (!rep || strstr(rep, "\"valid\":true") == NULL) return 6;
-    cleansheet_free_str(rep);
+    vrelonsheet_free_str(rep);
 
     CsBytes pdf = {0};
-    if (cleansheet_wb_render_pdf(h, &pdf) != CLEANSHEET_OK || pdf.len < 100) return 7;
+    if (vrelonsheet_wb_render_pdf(h, &pdf) != VRELONSHEET_OK || pdf.len < 100) return 7;
     if (memcmp(pdf.ptr, "%PDF-", 5) != 0) return 8;
-    cleansheet_free_bytes(pdf);
-    cleansheet_free_bytes(xlsx);
-    cleansheet_wb_close(h);
+    vrelonsheet_free_bytes(pdf);
+    vrelonsheet_free_bytes(xlsx);
+    vrelonsheet_wb_close(h);
     if (g_event_count < 6) return 12;
     printf("C binding PASS (events=%d)\n", g_event_count);
     return 0;

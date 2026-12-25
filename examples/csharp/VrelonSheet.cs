@@ -7,7 +7,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Text.Json;
 
-namespace CleanSheet;
+namespace VrelonSheet;
 
 // ---------------------------------------------------------------------------
 // Native P/Invoke Layer
@@ -25,7 +25,7 @@ internal delegate int CsNativeEventCallback(ulong handle, uint eventType, IntPtr
 
 internal static class NativeMethods
 {
-    private const string Lib = "cleansheet_ffi";
+    private const string Lib = "vrelonsheet_ffi";
 
     public const int CS_OK = 0;
     public const int CS_ERR_INVALID_ARG = 1;
@@ -51,217 +51,217 @@ internal static class NativeMethods
     public const uint CS_EVT_WARNING = 15;
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern IntPtr cleansheet_version();
+    public static extern IntPtr vrelonsheet_version();
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern void cleansheet_free_str(IntPtr ptr);
+    public static extern void vrelonsheet_free_str(IntPtr ptr);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern void cleansheet_free_bytes(CsBytes buf);
+    public static extern void vrelonsheet_free_bytes(CsBytes buf);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_set_license_key([MarshalAs(UnmanagedType.LPUTF8Str)] string key);
+    public static extern int vrelonsheet_set_license_key([MarshalAs(UnmanagedType.LPUTF8Str)] string key);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern IntPtr cleansheet_license_status_json();
+    public static extern IntPtr vrelonsheet_license_status_json();
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern IntPtr cleansheet_inspect_json(byte[] data, UIntPtr len);
+    public static extern IntPtr vrelonsheet_inspect_json(byte[] data, UIntPtr len);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern IntPtr cleansheet_validate_json(byte[] data, UIntPtr len);
+    public static extern IntPtr vrelonsheet_validate_json(byte[] data, UIntPtr len);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern IntPtr cleansheet_render_chart_svg([MarshalAs(UnmanagedType.LPUTF8Str)] string specJson);
+    public static extern IntPtr vrelonsheet_render_chart_svg([MarshalAs(UnmanagedType.LPUTF8Str)] string specJson);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern ulong cleansheet_wb_new();
+    public static extern ulong vrelonsheet_wb_new();
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern ulong cleansheet_wb_open(byte[] data, UIntPtr len);
+    public static extern ulong vrelonsheet_wb_open(byte[] data, UIntPtr len);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_close(ulong handle);
+    public static extern int vrelonsheet_wb_close(ulong handle);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_set_event_callback(ulong handle, CsNativeEventCallback? cb, IntPtr userData);
+    public static extern int vrelonsheet_wb_set_event_callback(ulong handle, CsNativeEventCallback? cb, IntPtr userData);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_clear_event_callback(ulong handle);
+    public static extern int vrelonsheet_wb_clear_event_callback(ulong handle);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern IntPtr cleansheet_wb_get_property(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string key);
+    public static extern IntPtr vrelonsheet_wb_get_property(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string key);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_set_property(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string key, [MarshalAs(UnmanagedType.LPUTF8Str)] string value);
+    public static extern int vrelonsheet_wb_set_property(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string key, [MarshalAs(UnmanagedType.LPUTF8Str)] string value);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern IntPtr cleansheet_wb_get_properties_json(ulong handle);
+    public static extern IntPtr vrelonsheet_wb_get_properties_json(ulong handle);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_sheet_count(ulong handle);
+    public static extern int vrelonsheet_wb_sheet_count(ulong handle);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern IntPtr cleansheet_wb_sheet_name(ulong handle, uint sheetIdx);
+    public static extern IntPtr vrelonsheet_wb_sheet_name(ulong handle, uint sheetIdx);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_add_sheet(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string name);
+    public static extern int vrelonsheet_wb_add_sheet(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string name);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_rename_sheet(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string newName);
+    public static extern int vrelonsheet_wb_rename_sheet(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string newName);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_delete_sheet(ulong handle, uint sheetIdx);
+    public static extern int vrelonsheet_wb_delete_sheet(ulong handle, uint sheetIdx);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_clone_sheet(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string newName);
+    public static extern int vrelonsheet_wb_clone_sheet(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string newName);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern IntPtr cleansheet_wb_get_sheet_property(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string key);
+    public static extern IntPtr vrelonsheet_wb_get_sheet_property(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string key);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_set_sheet_property(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string key, [MarshalAs(UnmanagedType.LPUTF8Str)] string value);
+    public static extern int vrelonsheet_wb_set_sheet_property(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string key, [MarshalAs(UnmanagedType.LPUTF8Str)] string value);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_set_row_height(ulong handle, uint sheetIdx, uint row0, double heightPt);
+    public static extern int vrelonsheet_wb_set_row_height(ulong handle, uint sheetIdx, uint row0, double heightPt);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_set_col_width(ulong handle, uint sheetIdx, uint col0, double widthChars);
+    public static extern int vrelonsheet_wb_set_col_width(ulong handle, uint sheetIdx, uint col0, double widthChars);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_set_row_hidden(ulong handle, uint sheetIdx, uint row0, int hidden);
+    public static extern int vrelonsheet_wb_set_row_hidden(ulong handle, uint sheetIdx, uint row0, int hidden);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_set_col_hidden(ulong handle, uint sheetIdx, uint col0, int hidden);
+    public static extern int vrelonsheet_wb_set_col_hidden(ulong handle, uint sheetIdx, uint col0, int hidden);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_autofit_columns(ulong handle, uint sheetIdx);
+    public static extern int vrelonsheet_wb_autofit_columns(ulong handle, uint sheetIdx);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_insert_rows(ulong handle, uint sheetIdx, uint atRow, uint count);
+    public static extern int vrelonsheet_wb_insert_rows(ulong handle, uint sheetIdx, uint atRow, uint count);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_delete_rows(ulong handle, uint sheetIdx, uint atRow, uint count);
+    public static extern int vrelonsheet_wb_delete_rows(ulong handle, uint sheetIdx, uint atRow, uint count);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_insert_cols(ulong handle, uint sheetIdx, uint atCol, uint count);
+    public static extern int vrelonsheet_wb_insert_cols(ulong handle, uint sheetIdx, uint atCol, uint count);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_delete_cols(ulong handle, uint sheetIdx, uint atCol, uint count);
+    public static extern int vrelonsheet_wb_delete_cols(ulong handle, uint sheetIdx, uint atCol, uint count);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_set_cell(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string a1, [MarshalAs(UnmanagedType.LPUTF8Str)] string val);
+    public static extern int vrelonsheet_wb_set_cell(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string a1, [MarshalAs(UnmanagedType.LPUTF8Str)] string val);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_set_cell_typed(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string a1, [MarshalAs(UnmanagedType.LPUTF8Str)] string kind, [MarshalAs(UnmanagedType.LPUTF8Str)] string val);
+    public static extern int vrelonsheet_wb_set_cell_typed(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string a1, [MarshalAs(UnmanagedType.LPUTF8Str)] string kind, [MarshalAs(UnmanagedType.LPUTF8Str)] string val);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern IntPtr cleansheet_wb_get_cell(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string a1);
+    public static extern IntPtr vrelonsheet_wb_get_cell(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string a1);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern IntPtr cleansheet_wb_get_cell_json(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string a1);
+    public static extern IntPtr vrelonsheet_wb_get_cell_json(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string a1);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_set_cell_style_json(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string rangeA1, [MarshalAs(UnmanagedType.LPUTF8Str)] string styleJson);
+    public static extern int vrelonsheet_wb_set_cell_style_json(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string rangeA1, [MarshalAs(UnmanagedType.LPUTF8Str)] string styleJson);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_set_cell_comment(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string a1, [MarshalAs(UnmanagedType.LPUTF8Str)] string comment);
+    public static extern int vrelonsheet_wb_set_cell_comment(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string a1, [MarshalAs(UnmanagedType.LPUTF8Str)] string comment);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_set_cell_hyperlink(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string a1, [MarshalAs(UnmanagedType.LPUTF8Str)] string target, [MarshalAs(UnmanagedType.LPUTF8Str)] string tooltip);
+    public static extern int vrelonsheet_wb_set_cell_hyperlink(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string a1, [MarshalAs(UnmanagedType.LPUTF8Str)] string target, [MarshalAs(UnmanagedType.LPUTF8Str)] string tooltip);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_merge_cells(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string rangeA1);
+    public static extern int vrelonsheet_wb_merge_cells(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string rangeA1);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_unmerge_cells(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string rangeA1);
+    public static extern int vrelonsheet_wb_unmerge_cells(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string rangeA1);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_clear_range(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string rangeA1);
+    public static extern int vrelonsheet_wb_clear_range(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string rangeA1);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_copy_range(ulong handle, uint srcSheet, [MarshalAs(UnmanagedType.LPUTF8Str)] string srcRangeA1, uint dstSheet, [MarshalAs(UnmanagedType.LPUTF8Str)] string dstA1);
+    public static extern int vrelonsheet_wb_copy_range(ulong handle, uint srcSheet, [MarshalAs(UnmanagedType.LPUTF8Str)] string srcRangeA1, uint dstSheet, [MarshalAs(UnmanagedType.LPUTF8Str)] string dstA1);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_add_table(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string name, [MarshalAs(UnmanagedType.LPUTF8Str)] string rangeA1, int headerRow, int totalsRow);
+    public static extern int vrelonsheet_wb_add_table(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string name, [MarshalAs(UnmanagedType.LPUTF8Str)] string rangeA1, int headerRow, int totalsRow);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_set_autofilter(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string rangeA1);
+    public static extern int vrelonsheet_wb_set_autofilter(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string rangeA1);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_apply_autofilter(ulong handle, uint sheetIdx, uint colRel, [MarshalAs(UnmanagedType.LPUTF8Str)] string allowedCsv);
+    public static extern int vrelonsheet_wb_apply_autofilter(ulong handle, uint sheetIdx, uint colRel, [MarshalAs(UnmanagedType.LPUTF8Str)] string allowedCsv);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_sort_range(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string rangeA1, int hasHeader, uint colRel, int ascending);
+    public static extern int vrelonsheet_wb_sort_range(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string rangeA1, int hasHeader, uint colRel, int ascending);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_add_data_validation(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string rangeA1, [MarshalAs(UnmanagedType.LPUTF8Str)] string kind, [MarshalAs(UnmanagedType.LPUTF8Str)] string formula1, [MarshalAs(UnmanagedType.LPUTF8Str)] string formula2, int allowBlank, [MarshalAs(UnmanagedType.LPUTF8Str)] string errorTitle, [MarshalAs(UnmanagedType.LPUTF8Str)] string errorMsg);
+    public static extern int vrelonsheet_wb_add_data_validation(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string rangeA1, [MarshalAs(UnmanagedType.LPUTF8Str)] string kind, [MarshalAs(UnmanagedType.LPUTF8Str)] string formula1, [MarshalAs(UnmanagedType.LPUTF8Str)] string formula2, int allowBlank, [MarshalAs(UnmanagedType.LPUTF8Str)] string errorTitle, [MarshalAs(UnmanagedType.LPUTF8Str)] string errorMsg);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_add_conditional_format(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string rangeA1, [MarshalAs(UnmanagedType.LPUTF8Str)] string ruleType, [MarshalAs(UnmanagedType.LPUTF8Str)] string formula, [MarshalAs(UnmanagedType.LPUTF8Str)] string fillRgb, uint priority, int stopIfTrue);
+    public static extern int vrelonsheet_wb_add_conditional_format(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string rangeA1, [MarshalAs(UnmanagedType.LPUTF8Str)] string ruleType, [MarshalAs(UnmanagedType.LPUTF8Str)] string formula, [MarshalAs(UnmanagedType.LPUTF8Str)] string fillRgb, uint priority, int stopIfTrue);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_define_name(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string name, [MarshalAs(UnmanagedType.LPUTF8Str)] string expr, int localSheetIdx);
+    public static extern int vrelonsheet_wb_define_name(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string name, [MarshalAs(UnmanagedType.LPUTF8Str)] string expr, int localSheetIdx);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern IntPtr cleansheet_wb_get_defined_names_json(ulong handle);
+    public static extern IntPtr vrelonsheet_wb_get_defined_names_json(ulong handle);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern IntPtr cleansheet_wb_refresh_pivot_json(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string specJson);
+    public static extern IntPtr vrelonsheet_wb_refresh_pivot_json(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string specJson);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_goal_seek(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string targetA1, double targetVal, [MarshalAs(UnmanagedType.LPUTF8Str)] string changingA1, out double solution);
+    public static extern int vrelonsheet_wb_goal_seek(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string targetA1, double targetVal, [MarshalAs(UnmanagedType.LPUTF8Str)] string changingA1, out double solution);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_add_chart(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string kind, [MarshalAs(UnmanagedType.LPUTF8Str)] string title, [MarshalAs(UnmanagedType.LPUTF8Str)] string dataRange, [MarshalAs(UnmanagedType.LPUTF8Str)] string categoryRange, [MarshalAs(UnmanagedType.LPUTF8Str)] string anchorFromA1, [MarshalAs(UnmanagedType.LPUTF8Str)] string anchorToA1);
+    public static extern int vrelonsheet_wb_add_chart(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string kind, [MarshalAs(UnmanagedType.LPUTF8Str)] string title, [MarshalAs(UnmanagedType.LPUTF8Str)] string dataRange, [MarshalAs(UnmanagedType.LPUTF8Str)] string categoryRange, [MarshalAs(UnmanagedType.LPUTF8Str)] string anchorFromA1, [MarshalAs(UnmanagedType.LPUTF8Str)] string anchorToA1);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_add_sparkline(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string kind, [MarshalAs(UnmanagedType.LPUTF8Str)] string dataRange, [MarshalAs(UnmanagedType.LPUTF8Str)] string locationA1, [MarshalAs(UnmanagedType.LPUTF8Str)] string colorRgb);
+    public static extern int vrelonsheet_wb_add_sparkline(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string kind, [MarshalAs(UnmanagedType.LPUTF8Str)] string dataRange, [MarshalAs(UnmanagedType.LPUTF8Str)] string locationA1, [MarshalAs(UnmanagedType.LPUTF8Str)] string colorRgb);
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     public delegate int CsNativeUdfCallback(IntPtr funcName, IntPtr argsJson, IntPtr outBuf, UIntPtr outCap, IntPtr userData);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_register_udf(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string funcName, CsNativeUdfCallback? cb, IntPtr userData);
+    public static extern int vrelonsheet_wb_register_udf(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string funcName, CsNativeUdfCallback? cb, IntPtr userData);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_apply_template_json(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string dataJson);
+    public static extern int vrelonsheet_wb_apply_template_json(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string dataJson);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_recalc(ulong handle);
+    public static extern int vrelonsheet_wb_recalc(ulong handle);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern IntPtr cleansheet_wb_recalc_json(ulong handle);
+    public static extern IntPtr vrelonsheet_wb_recalc_json(ulong handle);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern IntPtr cleansheet_wb_trace_precedents_json(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string a1);
+    public static extern IntPtr vrelonsheet_wb_trace_precedents_json(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string a1);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern IntPtr cleansheet_wb_trace_dependents_json(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string a1);
+    public static extern IntPtr vrelonsheet_wb_trace_dependents_json(ulong handle, uint sheetIdx, [MarshalAs(UnmanagedType.LPUTF8Str)] string a1);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_undo(ulong handle);
+    public static extern int vrelonsheet_wb_undo(ulong handle);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_redo(ulong handle);
+    public static extern int vrelonsheet_wb_redo(ulong handle);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern IntPtr cleansheet_wb_render_svg(ulong handle, uint sheetIdx);
+    public static extern IntPtr vrelonsheet_wb_render_svg(ulong handle, uint sheetIdx);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_render_pdf(ulong handle, out CsBytes outBytes);
+    public static extern int vrelonsheet_wb_render_pdf(ulong handle, out CsBytes outBytes);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_render_png(ulong handle, uint sheetIdx, uint width, uint height, out CsBytes outBytes);
+    public static extern int vrelonsheet_wb_render_png(ulong handle, uint sheetIdx, uint width, uint height, out CsBytes outBytes);
 
     [DllImport(Lib, CallingConvention = CallingConvention.Cdecl)]
-    public static extern int cleansheet_wb_save(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string formatName, out CsBytes outBytes);
+    public static extern int vrelonsheet_wb_save(ulong handle, [MarshalAs(UnmanagedType.LPUTF8Str)] string formatName, out CsBytes outBytes);
 
     public static string TakeStr(IntPtr ptr)
     {
         if (ptr == IntPtr.Zero) return "";
         try { return Marshal.PtrToStringUTF8(ptr) ?? ""; }
-        finally { cleansheet_free_str(ptr); }
+        finally { vrelonsheet_free_str(ptr); }
     }
 
     public static byte[] TakeBytes(CsBytes buf)
@@ -276,7 +276,7 @@ internal static class NativeMethods
         }
         finally
         {
-            cleansheet_free_bytes(buf);
+            vrelonsheet_free_bytes(buf);
         }
     }
 }
@@ -450,16 +450,16 @@ public sealed class CellStyle
 }
 
 // ---------------------------------------------------------------------------
-// CleanSheetWorkbook (Main Entry Point with Properties + Native Events)
+// VrelonSheetWorkbook (Main Entry Point with Properties + Native Events)
 // ---------------------------------------------------------------------------
 
-public sealed class CleanSheetWorkbook : IDisposable, INotifyPropertyChanged
+public sealed class VrelonSheetWorkbook : IDisposable, INotifyPropertyChanged
 {
     private ulong _handle;
     private readonly CsNativeEventCallback _nativeCallback;
     private bool _disposed;
 
-    public static string EngineVersion => NativeMethods.TakeStr(NativeMethods.cleansheet_version());
+    public static string EngineVersion => NativeMethods.TakeStr(NativeMethods.vrelonsheet_version());
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -481,39 +481,39 @@ public sealed class CleanSheetWorkbook : IDisposable, INotifyPropertyChanged
     public WorksheetCollection Worksheets { get; }
     public CustomPropertyCollection CustomProperties { get; }
 
-    public CleanSheetWorkbook()
+    public VrelonSheetWorkbook()
     {
-        _handle = NativeMethods.cleansheet_wb_new();
-        if (_handle == 0) throw new InvalidOperationException("Failed to create CleanSheet workbook.");
+        _handle = NativeMethods.vrelonsheet_wb_new();
+        if (_handle == 0) throw new InvalidOperationException("Failed to create VrelonSheet workbook.");
         _nativeCallback = OnNativeEvent;
-        NativeMethods.cleansheet_wb_set_event_callback(_handle, _nativeCallback, IntPtr.Zero);
+        NativeMethods.vrelonsheet_wb_set_event_callback(_handle, _nativeCallback, IntPtr.Zero);
         Worksheets = new WorksheetCollection(this);
         CustomProperties = new CustomPropertyCollection(this);
     }
 
-    private CleanSheetWorkbook(ulong handle)
+    private VrelonSheetWorkbook(ulong handle)
     {
         _handle = handle;
         _nativeCallback = OnNativeEvent;
-        NativeMethods.cleansheet_wb_set_event_callback(_handle, _nativeCallback, IntPtr.Zero);
+        NativeMethods.vrelonsheet_wb_set_event_callback(_handle, _nativeCallback, IntPtr.Zero);
         Worksheets = new WorksheetCollection(this);
         CustomProperties = new CustomPropertyCollection(this);
     }
 
-    public static CleanSheetWorkbook Open(byte[] bytes)
+    public static VrelonSheetWorkbook Open(byte[] bytes)
     {
-        ulong h = NativeMethods.cleansheet_wb_open(bytes, (UIntPtr)bytes.Length);
+        ulong h = NativeMethods.vrelonsheet_wb_open(bytes, (UIntPtr)bytes.Length);
         if (h == 0) throw new InvalidDataException("Failed to open spreadsheet bytes.");
-        return new CleanSheetWorkbook(h);
+        return new VrelonSheetWorkbook(h);
     }
 
-    public static CleanSheetWorkbook OpenFile(string path) => Open(File.ReadAllBytes(path));
+    public static VrelonSheetWorkbook OpenFile(string path) => Open(File.ReadAllBytes(path));
 
     public static string ValidateBytes(byte[] data) =>
-        NativeMethods.TakeStr(NativeMethods.cleansheet_validate_json(data, (UIntPtr)data.Length));
+        NativeMethods.TakeStr(NativeMethods.vrelonsheet_validate_json(data, (UIntPtr)data.Length));
 
     public static string InspectBytes(byte[] data) =>
-        NativeMethods.TakeStr(NativeMethods.cleansheet_inspect_json(data, (UIntPtr)data.Length));
+        NativeMethods.TakeStr(NativeMethods.vrelonsheet_inspect_json(data, (UIntPtr)data.Length));
 
     public static string RenderChartSvg(string title, string kind, string[] categories, string seriesName, double[] values, int width = 520, int height = 300)
     {
@@ -527,25 +527,25 @@ public sealed class CleanSheetWorkbook : IDisposable, INotifyPropertyChanged
             series_name = seriesName,
             values = Array.ConvertAll(values, v => v.ToString(CultureInfo.InvariantCulture))
         };
-        return NativeMethods.TakeStr(NativeMethods.cleansheet_render_chart_svg(JsonSerializer.Serialize(spec)));
+        return NativeMethods.TakeStr(NativeMethods.vrelonsheet_render_chart_svg(JsonSerializer.Serialize(spec)));
     }
 
     internal ulong Handle
     {
         get
         {
-            if (_disposed) throw new ObjectDisposedException(nameof(CleanSheetWorkbook));
+            if (_disposed) throw new ObjectDisposedException(nameof(VrelonSheetWorkbook));
             return _handle;
         }
     }
 
     // --- Workbook Properties ---
 
-    internal string GetProp(string key) => NativeMethods.TakeStr(NativeMethods.cleansheet_wb_get_property(Handle, key));
+    internal string GetProp(string key) => NativeMethods.TakeStr(NativeMethods.vrelonsheet_wb_get_property(Handle, key));
 
     internal void SetProp(string key, string value, string? clrPropName = null)
     {
-        int rc = NativeMethods.cleansheet_wb_set_property(Handle, key, value);
+        int rc = NativeMethods.vrelonsheet_wb_set_property(Handle, key, value);
         if (rc != NativeMethods.CS_OK) throw new ArgumentException($"Failed to set workbook property '{key}'.");
         if (clrPropName is not null) PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(clrPropName));
     }
@@ -588,13 +588,13 @@ public sealed class CleanSheetWorkbook : IDisposable, INotifyPropertyChanged
         set => SetProp("full_calc_on_load", value ? "true" : "false", nameof(FullCalcOnLoad));
     }
 
-    public string GetPropertiesJson() => NativeMethods.TakeStr(NativeMethods.cleansheet_wb_get_properties_json(Handle));
+    public string GetPropertiesJson() => NativeMethods.TakeStr(NativeMethods.vrelonsheet_wb_get_properties_json(Handle));
 
     // --- Workbook Operations ---
 
     public RecalculatedEventArgs Recalculate()
     {
-        string json = NativeMethods.TakeStr(NativeMethods.cleansheet_wb_recalc_json(Handle));
+        string json = NativeMethods.TakeStr(NativeMethods.vrelonsheet_wb_recalc_json(Handle));
         using var doc = JsonDocument.Parse(json);
         var root = doc.RootElement;
         return new RecalculatedEventArgs
@@ -607,11 +607,11 @@ public sealed class CleanSheetWorkbook : IDisposable, INotifyPropertyChanged
 
     public void DefineName(string name, string formulaOrRange, int? localSheetIndex = null)
     {
-        int rc = NativeMethods.cleansheet_wb_define_name(Handle, name, formulaOrRange, localSheetIndex ?? -1);
+        int rc = NativeMethods.vrelonsheet_wb_define_name(Handle, name, formulaOrRange, localSheetIndex ?? -1);
         if (rc != NativeMethods.CS_OK) throw new ArgumentException($"Failed to define name '{name}'.");
     }
 
-    public string GetDefinedNamesJson() => NativeMethods.TakeStr(NativeMethods.cleansheet_wb_get_defined_names_json(Handle));
+    public string GetDefinedNamesJson() => NativeMethods.TakeStr(NativeMethods.vrelonsheet_wb_get_defined_names_json(Handle));
 
     public string RefreshPivot(string name, string sourceSheet, string sourceRange, string destSheet, string destCell, string[] rowFields, string valueField, string aggregation = "sum")
     {
@@ -626,7 +626,7 @@ public sealed class CleanSheetWorkbook : IDisposable, INotifyPropertyChanged
             value_field = valueField,
             aggregation
         };
-        return NativeMethods.TakeStr(NativeMethods.cleansheet_wb_refresh_pivot_json(Handle, JsonSerializer.Serialize(spec)));
+        return NativeMethods.TakeStr(NativeMethods.vrelonsheet_wb_refresh_pivot_json(Handle, JsonSerializer.Serialize(spec)));
     }
 
     private readonly Dictionary<string, NativeMethods.CsNativeUdfCallback> _udfDelegates = new(StringComparer.OrdinalIgnoreCase);
@@ -650,26 +650,26 @@ public sealed class CleanSheetWorkbook : IDisposable, INotifyPropertyChanged
             catch { return 1; }
         };
         _udfDelegates[name] = cb;
-        int rc = NativeMethods.cleansheet_wb_register_udf(Handle, name, cb, IntPtr.Zero);
+        int rc = NativeMethods.vrelonsheet_wb_register_udf(Handle, name, cb, IntPtr.Zero);
         if (rc != NativeMethods.CS_OK) throw new ArgumentException($"Failed to register UDF '{name}'.");
     }
 
     public double GoalSeek(uint sheetIndex, string targetA1, double targetValue, string changingA1)
     {
-        int rc = NativeMethods.cleansheet_wb_goal_seek(Handle, sheetIndex, targetA1, targetValue, changingA1, out double sol);
+        int rc = NativeMethods.vrelonsheet_wb_goal_seek(Handle, sheetIndex, targetA1, targetValue, changingA1, out double sol);
         if (rc != NativeMethods.CS_OK) throw new InvalidOperationException("Goal seek failed to converge.");
         return sol;
     }
 
     public int ApplyTemplate(IDictionary<string, string> variables) =>
-        NativeMethods.cleansheet_wb_apply_template_json(Handle, JsonSerializer.Serialize(variables));
+        NativeMethods.vrelonsheet_wb_apply_template_json(Handle, JsonSerializer.Serialize(variables));
 
-    public bool Undo() => NativeMethods.cleansheet_wb_undo(Handle) == NativeMethods.CS_OK;
-    public bool Redo() => NativeMethods.cleansheet_wb_redo(Handle) == NativeMethods.CS_OK;
+    public bool Undo() => NativeMethods.vrelonsheet_wb_undo(Handle) == NativeMethods.CS_OK;
+    public bool Redo() => NativeMethods.vrelonsheet_wb_redo(Handle) == NativeMethods.CS_OK;
 
     public byte[] Save(string format = "xlsx")
     {
-        int rc = NativeMethods.cleansheet_wb_save(Handle, format, out CsBytes buf);
+        int rc = NativeMethods.vrelonsheet_wb_save(Handle, format, out CsBytes buf);
         if (rc == NativeMethods.CS_ERR_CANCELLED) return Array.Empty<byte>();
         if (rc != NativeMethods.CS_OK) throw new InvalidOperationException($"Save failed for format '{format}' (rc={rc}).");
         return NativeMethods.TakeBytes(buf);
@@ -683,7 +683,7 @@ public sealed class CleanSheetWorkbook : IDisposable, INotifyPropertyChanged
 
     public byte[] ToPdf()
     {
-        int rc = NativeMethods.cleansheet_wb_render_pdf(Handle, out CsBytes buf);
+        int rc = NativeMethods.vrelonsheet_wb_render_pdf(Handle, out CsBytes buf);
         if (rc != NativeMethods.CS_OK) throw new InvalidOperationException($"PDF render failed (rc={rc}).");
         return NativeMethods.TakeBytes(buf);
     }
@@ -829,14 +829,14 @@ public sealed class CleanSheetWorkbook : IDisposable, INotifyPropertyChanged
         _disposed = true;
         if (_handle != 0)
         {
-            NativeMethods.cleansheet_wb_clear_event_callback(_handle);
-            NativeMethods.cleansheet_wb_close(_handle);
+            NativeMethods.vrelonsheet_wb_clear_event_callback(_handle);
+            NativeMethods.vrelonsheet_wb_close(_handle);
             _handle = 0;
         }
         GC.SuppressFinalize(this);
     }
 
-    ~CleanSheetWorkbook() => Dispose();
+    ~VrelonSheetWorkbook() => Dispose();
 }
 
 // ---------------------------------------------------------------------------
@@ -845,8 +845,8 @@ public sealed class CleanSheetWorkbook : IDisposable, INotifyPropertyChanged
 
 public sealed class CustomPropertyCollection
 {
-    private readonly CleanSheetWorkbook _wb;
-    internal CustomPropertyCollection(CleanSheetWorkbook wb) => _wb = wb;
+    private readonly VrelonSheetWorkbook _wb;
+    internal CustomPropertyCollection(VrelonSheetWorkbook wb) => _wb = wb;
 
     public string this[string name]
     {
@@ -855,67 +855,67 @@ public sealed class CustomPropertyCollection
     }
 }
 
-public sealed class WorksheetCollection : IEnumerable<CleanSheetWorksheet>
+public sealed class WorksheetCollection : IEnumerable<VrelonSheetWorksheet>
 {
-    private readonly CleanSheetWorkbook _wb;
-    internal WorksheetCollection(CleanSheetWorkbook wb) => _wb = wb;
+    private readonly VrelonSheetWorkbook _wb;
+    internal WorksheetCollection(VrelonSheetWorkbook wb) => _wb = wb;
 
-    public int Count => NativeMethods.cleansheet_wb_sheet_count(_wb.Handle);
+    public int Count => NativeMethods.vrelonsheet_wb_sheet_count(_wb.Handle);
 
-    public CleanSheetWorksheet this[int index]
+    public VrelonSheetWorksheet this[int index]
     {
         get
         {
             if (index < 0 || index >= Count) throw new ArgumentOutOfRangeException(nameof(index));
-            return new CleanSheetWorksheet(_wb, (uint)index);
+            return new VrelonSheetWorksheet(_wb, (uint)index);
         }
     }
 
-    public CleanSheetWorksheet this[string name]
+    public VrelonSheetWorksheet this[string name]
     {
         get
         {
             int n = Count;
             for (int i = 0; i < n; i++)
             {
-                string nm = NativeMethods.TakeStr(NativeMethods.cleansheet_wb_sheet_name(_wb.Handle, (uint)i));
+                string nm = NativeMethods.TakeStr(NativeMethods.vrelonsheet_wb_sheet_name(_wb.Handle, (uint)i));
                 if (string.Equals(nm, name, StringComparison.OrdinalIgnoreCase))
-                    return new CleanSheetWorksheet(_wb, (uint)i);
+                    return new VrelonSheetWorksheet(_wb, (uint)i);
             }
             throw new KeyNotFoundException($"Worksheet '{name}' not found.");
         }
     }
 
-    public CleanSheetWorksheet Add(string name)
+    public VrelonSheetWorksheet Add(string name)
     {
-        int idx = NativeMethods.cleansheet_wb_add_sheet(_wb.Handle, name);
+        int idx = NativeMethods.vrelonsheet_wb_add_sheet(_wb.Handle, name);
         if (idx < 0) throw new ArgumentException($"Failed to add worksheet '{name}'.");
-        return new CleanSheetWorksheet(_wb, (uint)idx);
+        return new VrelonSheetWorksheet(_wb, (uint)idx);
     }
 
     public void Delete(int index)
     {
-        int rc = NativeMethods.cleansheet_wb_delete_sheet(_wb.Handle, (uint)index);
+        int rc = NativeMethods.vrelonsheet_wb_delete_sheet(_wb.Handle, (uint)index);
         if (rc != NativeMethods.CS_OK) throw new InvalidOperationException($"Failed to delete worksheet at index {index}.");
     }
 
-    public IEnumerator<CleanSheetWorksheet> GetEnumerator()
+    public IEnumerator<VrelonSheetWorksheet> GetEnumerator()
     {
         int n = Count;
-        for (int i = 0; i < n; i++) yield return new CleanSheetWorksheet(_wb, (uint)i);
+        for (int i = 0; i < n; i++) yield return new VrelonSheetWorksheet(_wb, (uint)i);
     }
 
     IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 }
 
 // ---------------------------------------------------------------------------
-// CleanSheetWorksheet & PageSetup
+// VrelonSheetWorksheet & PageSetup
 // ---------------------------------------------------------------------------
 
 public sealed class WorksheetPageSetup
 {
-    private readonly CleanSheetWorksheet _ws;
-    internal WorksheetPageSetup(CleanSheetWorksheet ws) => _ws = ws;
+    private readonly VrelonSheetWorksheet _ws;
+    internal WorksheetPageSetup(VrelonSheetWorksheet ws) => _ws = ws;
 
     public PageOrientation Orientation
     {
@@ -954,24 +954,24 @@ public sealed class WorksheetPageSetup
     public string PrintArea { get => _ws.GetProp("print_area"); set => _ws.SetProp("print_area", value); }
 }
 
-public sealed class CleanSheetWorksheet
+public sealed class VrelonSheetWorksheet
 {
-    internal readonly CleanSheetWorkbook Workbook;
+    internal readonly VrelonSheetWorkbook Workbook;
     public uint Index { get; }
     public WorksheetPageSetup PageSetup { get; }
 
-    internal CleanSheetWorksheet(CleanSheetWorkbook wb, uint index)
+    internal VrelonSheetWorksheet(VrelonSheetWorkbook wb, uint index)
     {
         Workbook = wb;
         Index = index;
         PageSetup = new WorksheetPageSetup(this);
     }
 
-    internal string GetProp(string key) => NativeMethods.TakeStr(NativeMethods.cleansheet_wb_get_sheet_property(Workbook.Handle, Index, key));
+    internal string GetProp(string key) => NativeMethods.TakeStr(NativeMethods.vrelonsheet_wb_get_sheet_property(Workbook.Handle, Index, key));
 
     internal void SetProp(string key, string value)
     {
-        int rc = NativeMethods.cleansheet_wb_set_sheet_property(Workbook.Handle, Index, key, value);
+        int rc = NativeMethods.vrelonsheet_wb_set_sheet_property(Workbook.Handle, Index, key, value);
         if (rc != NativeMethods.CS_OK) throw new ArgumentException($"Failed to set worksheet property '{key}'='{value}'.");
     }
 
@@ -1004,10 +1004,10 @@ public sealed class CleanSheetWorksheet
     public string ActiveCell { get => GetProp("active_cell"); set => SetProp("active_cell", value); }
     public string UsedRange => GetProp("used_range");
 
-    public CleanSheetCell this[string a1] => new(this, a1);
-    public CleanSheetCell this[int row0, int col0] => new(this, ToA1(row0, col0));
-    public CleanSheetCell Cell(string a1) => new(this, a1);
-    public CleanSheetRange Range(string rangeA1) => new(this, rangeA1);
+    public VrelonSheetCell this[string a1] => new(this, a1);
+    public VrelonSheetCell this[int row0, int col0] => new(this, ToA1(row0, col0));
+    public VrelonSheetCell Cell(string a1) => new(this, a1);
+    public VrelonSheetRange Range(string rangeA1) => new(this, rangeA1);
 
     public void FreezePanes(uint rows, uint cols)
     {
@@ -1015,47 +1015,47 @@ public sealed class CleanSheetWorksheet
         FreezeCol = cols;
     }
 
-    public void SetRowHeight(uint row0, double heightPt) => NativeMethods.cleansheet_wb_set_row_height(Workbook.Handle, Index, row0, heightPt);
-    public void SetColumnWidth(uint col0, double widthChars) => NativeMethods.cleansheet_wb_set_col_width(Workbook.Handle, Index, col0, widthChars);
-    public void HideRow(uint row0, bool hidden = true) => NativeMethods.cleansheet_wb_set_row_hidden(Workbook.Handle, Index, row0, hidden ? 1 : 0);
-    public void HideColumn(uint col0, bool hidden = true) => NativeMethods.cleansheet_wb_set_col_hidden(Workbook.Handle, Index, col0, hidden ? 1 : 0);
-    public void AutoFitColumns() => NativeMethods.cleansheet_wb_autofit_columns(Workbook.Handle, Index);
-    public void InsertRows(uint atRow0, uint count) => NativeMethods.cleansheet_wb_insert_rows(Workbook.Handle, Index, atRow0, count);
-    public void DeleteRows(uint atRow0, uint count) => NativeMethods.cleansheet_wb_delete_rows(Workbook.Handle, Index, atRow0, count);
-    public void InsertColumns(uint atCol0, uint count) => NativeMethods.cleansheet_wb_insert_cols(Workbook.Handle, Index, atCol0, count);
-    public void DeleteColumns(uint atCol0, uint count) => NativeMethods.cleansheet_wb_delete_cols(Workbook.Handle, Index, atCol0, count);
-    public void MergeCells(string rangeA1) => NativeMethods.cleansheet_wb_merge_cells(Workbook.Handle, Index, rangeA1);
-    public void UnmergeCells(string rangeA1) => NativeMethods.cleansheet_wb_unmerge_cells(Workbook.Handle, Index, rangeA1);
+    public void SetRowHeight(uint row0, double heightPt) => NativeMethods.vrelonsheet_wb_set_row_height(Workbook.Handle, Index, row0, heightPt);
+    public void SetColumnWidth(uint col0, double widthChars) => NativeMethods.vrelonsheet_wb_set_col_width(Workbook.Handle, Index, col0, widthChars);
+    public void HideRow(uint row0, bool hidden = true) => NativeMethods.vrelonsheet_wb_set_row_hidden(Workbook.Handle, Index, row0, hidden ? 1 : 0);
+    public void HideColumn(uint col0, bool hidden = true) => NativeMethods.vrelonsheet_wb_set_col_hidden(Workbook.Handle, Index, col0, hidden ? 1 : 0);
+    public void AutoFitColumns() => NativeMethods.vrelonsheet_wb_autofit_columns(Workbook.Handle, Index);
+    public void InsertRows(uint atRow0, uint count) => NativeMethods.vrelonsheet_wb_insert_rows(Workbook.Handle, Index, atRow0, count);
+    public void DeleteRows(uint atRow0, uint count) => NativeMethods.vrelonsheet_wb_delete_rows(Workbook.Handle, Index, atRow0, count);
+    public void InsertColumns(uint atCol0, uint count) => NativeMethods.vrelonsheet_wb_insert_cols(Workbook.Handle, Index, atCol0, count);
+    public void DeleteColumns(uint atCol0, uint count) => NativeMethods.vrelonsheet_wb_delete_cols(Workbook.Handle, Index, atCol0, count);
+    public void MergeCells(string rangeA1) => NativeMethods.vrelonsheet_wb_merge_cells(Workbook.Handle, Index, rangeA1);
+    public void UnmergeCells(string rangeA1) => NativeMethods.vrelonsheet_wb_unmerge_cells(Workbook.Handle, Index, rangeA1);
     public void AddTable(string name, string rangeA1, bool headerRow = true, bool totalsRow = false) =>
-        NativeMethods.cleansheet_wb_add_table(Workbook.Handle, Index, name, rangeA1, headerRow ? 1 : 0, totalsRow ? 1 : 0);
-    public void SetAutoFilter(string rangeA1) => NativeMethods.cleansheet_wb_set_autofilter(Workbook.Handle, Index, rangeA1);
+        NativeMethods.vrelonsheet_wb_add_table(Workbook.Handle, Index, name, rangeA1, headerRow ? 1 : 0, totalsRow ? 1 : 0);
+    public void SetAutoFilter(string rangeA1) => NativeMethods.vrelonsheet_wb_set_autofilter(Workbook.Handle, Index, rangeA1);
     public int ApplyAutoFilter(uint relativeCol0, params string[] allowedValues) =>
-        NativeMethods.cleansheet_wb_apply_autofilter(Workbook.Handle, Index, relativeCol0, string.Join(",", allowedValues));
+        NativeMethods.vrelonsheet_wb_apply_autofilter(Workbook.Handle, Index, relativeCol0, string.Join(",", allowedValues));
     public void SortRange(string rangeA1, uint relativeCol0, bool ascending = true, bool hasHeader = true) =>
-        NativeMethods.cleansheet_wb_sort_range(Workbook.Handle, Index, rangeA1, hasHeader ? 1 : 0, relativeCol0, ascending ? 1 : 0);
+        NativeMethods.vrelonsheet_wb_sort_range(Workbook.Handle, Index, rangeA1, hasHeader ? 1 : 0, relativeCol0, ascending ? 1 : 0);
     public void AddDataValidation(string rangeA1, string kind, string formula1, string formula2 = "", bool allowBlank = true, string errorTitle = "", string errorMessage = "") =>
-        NativeMethods.cleansheet_wb_add_data_validation(Workbook.Handle, Index, rangeA1, kind, formula1, formula2, allowBlank ? 1 : 0, errorTitle, errorMessage);
+        NativeMethods.vrelonsheet_wb_add_data_validation(Workbook.Handle, Index, rangeA1, kind, formula1, formula2, allowBlank ? 1 : 0, errorTitle, errorMessage);
     public void AddConditionalFormat(string rangeA1, string ruleType, string formula, string fillRgb, uint priority = 1, bool stopIfTrue = false) =>
-        NativeMethods.cleansheet_wb_add_conditional_format(Workbook.Handle, Index, rangeA1, ruleType, formula, fillRgb, priority, stopIfTrue ? 1 : 0);
+        NativeMethods.vrelonsheet_wb_add_conditional_format(Workbook.Handle, Index, rangeA1, ruleType, formula, fillRgb, priority, stopIfTrue ? 1 : 0);
 
     public void AddChart(string kind, string title, string dataRange, string anchorFromA1, string anchorToA1, string categoryRange = "") =>
-        NativeMethods.cleansheet_wb_add_chart(Workbook.Handle, Index, kind, title, dataRange, categoryRange, anchorFromA1, anchorToA1);
+        NativeMethods.vrelonsheet_wb_add_chart(Workbook.Handle, Index, kind, title, dataRange, categoryRange, anchorFromA1, anchorToA1);
 
     public void AddSparkline(string kind, string dataRange, string locationA1, string colorRgb = "#2563EB") =>
-        NativeMethods.cleansheet_wb_add_sparkline(Workbook.Handle, Index, kind, dataRange, locationA1, colorRgb);
+        NativeMethods.vrelonsheet_wb_add_sparkline(Workbook.Handle, Index, kind, dataRange, locationA1, colorRgb);
 
-    public CleanSheetWorksheet Clone(string newName)
+    public VrelonSheetWorksheet Clone(string newName)
     {
-        int idx = NativeMethods.cleansheet_wb_clone_sheet(Workbook.Handle, Index, newName);
+        int idx = NativeMethods.vrelonsheet_wb_clone_sheet(Workbook.Handle, Index, newName);
         if (idx < 0) throw new ArgumentException($"Failed to clone sheet as '{newName}'.");
-        return new CleanSheetWorksheet(Workbook, (uint)idx);
+        return new VrelonSheetWorksheet(Workbook, (uint)idx);
     }
 
-    public string RenderSvg() => NativeMethods.TakeStr(NativeMethods.cleansheet_wb_render_svg(Workbook.Handle, Index));
+    public string RenderSvg() => NativeMethods.TakeStr(NativeMethods.vrelonsheet_wb_render_svg(Workbook.Handle, Index));
 
     public byte[] RenderPng(uint width = 640, uint height = 400)
     {
-        int rc = NativeMethods.cleansheet_wb_render_png(Workbook.Handle, Index, width, height, out CsBytes buf);
+        int rc = NativeMethods.vrelonsheet_wb_render_png(Workbook.Handle, Index, width, height, out CsBytes buf);
         if (rc != NativeMethods.CS_OK) throw new InvalidOperationException($"PNG render failed (rc={rc}).");
         return NativeMethods.TakeBytes(buf);
     }
@@ -1075,23 +1075,23 @@ public sealed class CleanSheetWorksheet
 }
 
 // ---------------------------------------------------------------------------
-// CleanSheetCell & CleanSheetRange
+// VrelonSheetCell & VrelonSheetRange
 // ---------------------------------------------------------------------------
 
-public sealed class CleanSheetCell
+public sealed class VrelonSheetCell
 {
-    private readonly CleanSheetWorksheet _ws;
+    private readonly VrelonSheetWorksheet _ws;
     public string Address { get; }
 
-    internal CleanSheetCell(CleanSheetWorksheet ws, string a1)
+    internal VrelonSheetCell(VrelonSheetWorksheet ws, string a1)
     {
         _ws = ws;
         Address = a1;
     }
 
-    public string Text => NativeMethods.TakeStr(NativeMethods.cleansheet_wb_get_cell(_ws.Workbook.Handle, _ws.Index, Address));
+    public string Text => NativeMethods.TakeStr(NativeMethods.vrelonsheet_wb_get_cell(_ws.Workbook.Handle, _ws.Index, Address));
 
-    public string RawJson => NativeMethods.TakeStr(NativeMethods.cleansheet_wb_get_cell_json(_ws.Workbook.Handle, _ws.Index, Address));
+    public string RawJson => NativeMethods.TakeStr(NativeMethods.vrelonsheet_wb_get_cell_json(_ws.Workbook.Handle, _ws.Index, Address));
 
     public object? Value
     {
@@ -1115,15 +1115,15 @@ public sealed class CleanSheetCell
         {
             int rc = value switch
             {
-                null => NativeMethods.cleansheet_wb_set_cell_typed(_ws.Workbook.Handle, _ws.Index, Address, "blank", ""),
-                bool b => NativeMethods.cleansheet_wb_set_cell_typed(_ws.Workbook.Handle, _ws.Index, Address, "bool", b ? "true" : "false"),
-                int i => NativeMethods.cleansheet_wb_set_cell_typed(_ws.Workbook.Handle, _ws.Index, Address, "number", i.ToString(CultureInfo.InvariantCulture)),
-                long l => NativeMethods.cleansheet_wb_set_cell_typed(_ws.Workbook.Handle, _ws.Index, Address, "number", l.ToString(CultureInfo.InvariantCulture)),
-                double d => NativeMethods.cleansheet_wb_set_cell_typed(_ws.Workbook.Handle, _ws.Index, Address, "number", d.ToString(CultureInfo.InvariantCulture)),
-                decimal m => NativeMethods.cleansheet_wb_set_cell_typed(_ws.Workbook.Handle, _ws.Index, Address, "number", m.ToString(CultureInfo.InvariantCulture)),
-                DateTime dt => NativeMethods.cleansheet_wb_set_cell_typed(_ws.Workbook.Handle, _ws.Index, Address, "date", (dt - new DateTime(1899, 12, 30)).TotalDays.ToString(CultureInfo.InvariantCulture)),
-                string s => NativeMethods.cleansheet_wb_set_cell(_ws.Workbook.Handle, _ws.Index, Address, s),
-                _ => NativeMethods.cleansheet_wb_set_cell(_ws.Workbook.Handle, _ws.Index, Address, value.ToString() ?? "")
+                null => NativeMethods.vrelonsheet_wb_set_cell_typed(_ws.Workbook.Handle, _ws.Index, Address, "blank", ""),
+                bool b => NativeMethods.vrelonsheet_wb_set_cell_typed(_ws.Workbook.Handle, _ws.Index, Address, "bool", b ? "true" : "false"),
+                int i => NativeMethods.vrelonsheet_wb_set_cell_typed(_ws.Workbook.Handle, _ws.Index, Address, "number", i.ToString(CultureInfo.InvariantCulture)),
+                long l => NativeMethods.vrelonsheet_wb_set_cell_typed(_ws.Workbook.Handle, _ws.Index, Address, "number", l.ToString(CultureInfo.InvariantCulture)),
+                double d => NativeMethods.vrelonsheet_wb_set_cell_typed(_ws.Workbook.Handle, _ws.Index, Address, "number", d.ToString(CultureInfo.InvariantCulture)),
+                decimal m => NativeMethods.vrelonsheet_wb_set_cell_typed(_ws.Workbook.Handle, _ws.Index, Address, "number", m.ToString(CultureInfo.InvariantCulture)),
+                DateTime dt => NativeMethods.vrelonsheet_wb_set_cell_typed(_ws.Workbook.Handle, _ws.Index, Address, "date", (dt - new DateTime(1899, 12, 30)).TotalDays.ToString(CultureInfo.InvariantCulture)),
+                string s => NativeMethods.vrelonsheet_wb_set_cell(_ws.Workbook.Handle, _ws.Index, Address, s),
+                _ => NativeMethods.vrelonsheet_wb_set_cell(_ws.Workbook.Handle, _ws.Index, Address, value.ToString() ?? "")
             };
             if (rc != NativeMethods.CS_OK && rc != NativeMethods.CS_ERR_CANCELLED && rc != NativeMethods.CS_ERR_VALIDATION)
                 throw new InvalidOperationException($"Failed to set cell {Address} (rc={rc}).");
@@ -1137,7 +1137,7 @@ public sealed class CleanSheetCell
             using var doc = JsonDocument.Parse(RawJson);
             return doc.RootElement.GetProperty("formula").GetString() ?? "";
         }
-        set => NativeMethods.cleansheet_wb_set_cell_typed(_ws.Workbook.Handle, _ws.Index, Address, "formula", value);
+        set => NativeMethods.vrelonsheet_wb_set_cell_typed(_ws.Workbook.Handle, _ws.Index, Address, "formula", value);
     }
 
     public string Comment
@@ -1147,7 +1147,7 @@ public sealed class CleanSheetCell
             using var doc = JsonDocument.Parse(RawJson);
             return doc.RootElement.GetProperty("comment").GetString() ?? "";
         }
-        set => NativeMethods.cleansheet_wb_set_cell_comment(_ws.Workbook.Handle, _ws.Index, Address, value ?? "");
+        set => NativeMethods.vrelonsheet_wb_set_cell_comment(_ws.Workbook.Handle, _ws.Index, Address, value ?? "");
     }
 
     public string Hyperlink
@@ -1157,24 +1157,24 @@ public sealed class CleanSheetCell
             using var doc = JsonDocument.Parse(RawJson);
             return doc.RootElement.GetProperty("hyperlink").GetString() ?? "";
         }
-        set => NativeMethods.cleansheet_wb_set_cell_hyperlink(_ws.Workbook.Handle, _ws.Index, Address, value ?? "", "");
+        set => NativeMethods.vrelonsheet_wb_set_cell_hyperlink(_ws.Workbook.Handle, _ws.Index, Address, value ?? "", "");
     }
 
     public void SetHyperlink(string target, string tooltip = "") =>
-        NativeMethods.cleansheet_wb_set_cell_hyperlink(_ws.Workbook.Handle, _ws.Index, Address, target, tooltip);
+        NativeMethods.vrelonsheet_wb_set_cell_hyperlink(_ws.Workbook.Handle, _ws.Index, Address, target, tooltip);
 
-    public CleanSheetCell ApplyStyle(CellStyle style)
+    public VrelonSheetCell ApplyStyle(CellStyle style)
     {
-        NativeMethods.cleansheet_wb_set_cell_style_json(_ws.Workbook.Handle, _ws.Index, Address, style.ToJson());
+        NativeMethods.vrelonsheet_wb_set_cell_style_json(_ws.Workbook.Handle, _ws.Index, Address, style.ToJson());
         return this;
     }
 
-    public List<CellRef> TracePrecedents() => ParseRefs(NativeMethods.TakeStr(NativeMethods.cleansheet_wb_trace_precedents_json(_ws.Workbook.Handle, _ws.Index, Address)));
-    public List<CellRef> TraceDependents() => ParseRefs(NativeMethods.TakeStr(NativeMethods.cleansheet_wb_trace_dependents_json(_ws.Workbook.Handle, _ws.Index, Address)));
+    public List<CellRef> TracePrecedents() => ParseRefs(NativeMethods.TakeStr(NativeMethods.vrelonsheet_wb_trace_precedents_json(_ws.Workbook.Handle, _ws.Index, Address)));
+    public List<CellRef> TraceDependents() => ParseRefs(NativeMethods.TakeStr(NativeMethods.vrelonsheet_wb_trace_dependents_json(_ws.Workbook.Handle, _ws.Index, Address)));
 
-    public void Clear() => NativeMethods.cleansheet_wb_clear_range(_ws.Workbook.Handle, _ws.Index, Address);
-    public void CopyTo(CleanSheetWorksheet destSheet, string destA1) =>
-        NativeMethods.cleansheet_wb_copy_range(_ws.Workbook.Handle, _ws.Index, Address, destSheet.Index, destA1);
+    public void Clear() => NativeMethods.vrelonsheet_wb_clear_range(_ws.Workbook.Handle, _ws.Index, Address);
+    public void CopyTo(VrelonSheetWorksheet destSheet, string destA1) =>
+        NativeMethods.vrelonsheet_wb_copy_range(_ws.Workbook.Handle, _ws.Index, Address, destSheet.Index, destA1);
 
     private static List<CellRef> ParseRefs(string json)
     {
@@ -1193,37 +1193,37 @@ public sealed class CleanSheetCell
     }
 }
 
-public sealed class CleanSheetRange
+public sealed class VrelonSheetRange
 {
-    private readonly CleanSheetWorksheet _ws;
+    private readonly VrelonSheetWorksheet _ws;
     public string Address { get; }
 
-    internal CleanSheetRange(CleanSheetWorksheet ws, string rangeA1)
+    internal VrelonSheetRange(VrelonSheetWorksheet ws, string rangeA1)
     {
         _ws = ws;
         Address = rangeA1;
     }
 
-    public CleanSheetRange ApplyStyle(CellStyle style)
+    public VrelonSheetRange ApplyStyle(CellStyle style)
     {
-        NativeMethods.cleansheet_wb_set_cell_style_json(_ws.Workbook.Handle, _ws.Index, Address, style.ToJson());
+        NativeMethods.vrelonsheet_wb_set_cell_style_json(_ws.Workbook.Handle, _ws.Index, Address, style.ToJson());
         return this;
     }
 
-    public CleanSheetRange Merge() { _ws.MergeCells(Address); return this; }
-    public CleanSheetRange Unmerge() { _ws.UnmergeCells(Address); return this; }
-    public CleanSheetRange Clear() { NativeMethods.cleansheet_wb_clear_range(_ws.Workbook.Handle, _ws.Index, Address); return this; }
-    public void CopyTo(CleanSheetWorksheet destSheet, string destA1) =>
-        NativeMethods.cleansheet_wb_copy_range(_ws.Workbook.Handle, _ws.Index, Address, destSheet.Index, destA1);
-    public CleanSheetRange Sort(uint relativeCol0, bool ascending = true, bool hasHeader = true) { _ws.SortRange(Address, relativeCol0, ascending, hasHeader); return this; }
-    public CleanSheetRange SetAutoFilter() { _ws.SetAutoFilter(Address); return this; }
-    public CleanSheetRange AddTable(string name, bool headerRow = true, bool totalsRow = false) { _ws.AddTable(name, Address, headerRow, totalsRow); return this; }
-    public CleanSheetRange AddDataValidation(string kind, string formula1, string formula2 = "", bool allowBlank = true, string errorTitle = "", string errorMessage = "")
+    public VrelonSheetRange Merge() { _ws.MergeCells(Address); return this; }
+    public VrelonSheetRange Unmerge() { _ws.UnmergeCells(Address); return this; }
+    public VrelonSheetRange Clear() { NativeMethods.vrelonsheet_wb_clear_range(_ws.Workbook.Handle, _ws.Index, Address); return this; }
+    public void CopyTo(VrelonSheetWorksheet destSheet, string destA1) =>
+        NativeMethods.vrelonsheet_wb_copy_range(_ws.Workbook.Handle, _ws.Index, Address, destSheet.Index, destA1);
+    public VrelonSheetRange Sort(uint relativeCol0, bool ascending = true, bool hasHeader = true) { _ws.SortRange(Address, relativeCol0, ascending, hasHeader); return this; }
+    public VrelonSheetRange SetAutoFilter() { _ws.SetAutoFilter(Address); return this; }
+    public VrelonSheetRange AddTable(string name, bool headerRow = true, bool totalsRow = false) { _ws.AddTable(name, Address, headerRow, totalsRow); return this; }
+    public VrelonSheetRange AddDataValidation(string kind, string formula1, string formula2 = "", bool allowBlank = true, string errorTitle = "", string errorMessage = "")
     {
         _ws.AddDataValidation(Address, kind, formula1, formula2, allowBlank, errorTitle, errorMessage);
         return this;
     }
-    public CleanSheetRange AddConditionalFormat(string ruleType, string formula, string fillRgb, uint priority = 1, bool stopIfTrue = false)
+    public VrelonSheetRange AddConditionalFormat(string ruleType, string formula, string fillRgb, uint priority = 1, bool stopIfTrue = false)
     {
         _ws.AddConditionalFormat(Address, ruleType, formula, fillRgb, priority, stopIfTrue);
         return this;

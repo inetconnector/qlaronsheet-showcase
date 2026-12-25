@@ -1,8 +1,8 @@
-"""CleanSheet Quickstart — Real formula recalculation, XLSX & PDF 2.0 export."""
+"""VrelonSheet Quickstart — Real formula recalculation, XLSX & PDF 2.0 export."""
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from cleansheet import Workbook
+from vrelonsheet import Workbook
 
 def main():
     lib_path = sys.argv[1] if len(sys.argv) > 1 else None
@@ -15,7 +15,7 @@ def main():
         assert ws["A2"].value == "119", f"Unexpected A2={ws['A2'].value}"
         xlsx = wb.save("xlsx")
         assert xlsx.startswith(b"PK") and len(xlsx) > 1000
-        print(f"PASS cleansheet quickstart: A2={ws['A2'].value}, xlsx={len(xlsx)}B")
+        print(f"PASS vrelonsheet quickstart: A2={ws['A2'].value}, xlsx={len(xlsx)}B")
 
 if __name__ == "__main__":
     main()
